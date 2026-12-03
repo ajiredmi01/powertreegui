@@ -27,6 +27,7 @@ jobs:
             -InputFile  (Join-Path $env:GITHUB_WORKSPACE 'PowerTreeGUI.ps1') `
             -OutputFile (Join-Path $env:GITHUB_WORKSPACE 'PowerTreeGUI.exe') `
             -sta -noConsole `
+            -iconFile (Join-Path $env:GITHUB_WORKSPACE 'PowerTreeGUI.ico') `
             -title 'PowerTree GUI' `
             -description 'GUI untuk menghasilkan pohon folder/file' `
             -company 'ajiredmi01' `
