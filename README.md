@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/icon.png" alt="PowerTree GUI" width="96" />
+</p>
+
 # PowerTree GUI
 
 Aplikasi GUI Windows untuk menghasilkan pohon folder/file (tree) dari sebuah direktori, lengkap dengan pengaturan kedalaman, pengecualian pola, preview langsung, dan ekspor ke file teks.
@@ -78,6 +82,8 @@ Remove-Item -Path 'HKCU:\Software\PowerTreeGUI'
 
 ```
 ├── PowerTreeGUI.ps1                  # Kode sumber aplikasi
+├── PowerTreeGUI.ico                  # Ikon aplikasi (dipakai saat build exe)
+├── docs/icon.png                     # Ikon untuk README
 ├── .github/workflows/build-exe.yml   # CI: build .exe + release
 └── .gitignore
 ```

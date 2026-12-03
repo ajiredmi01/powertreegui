@@ -76,6 +76,16 @@ $form.ClientSize = New-Object System.Drawing.Size(900, 660)
 $form.MinimumSize = New-Object System.Drawing.Size(720, 520)
 $form.Font = New-Object System.Drawing.Font('Segoe UI', 9)
 
+# Ikon aplikasi (PNG 32px tertanam sebagai base64 agar ikon tampil juga saat berjalan dari .ps1)
+$iconB64 = @'
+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
+'@
+try {
+    $ms = New-Object System.IO.MemoryStream (, [Convert]::FromBase64String($iconB64))
+    $form.Icon = [System.Drawing.Icon]::FromHandle(([System.Drawing.Image]::FromStream($ms)).GetHicon())
+    $ms.Close()
+} catch { }
+
 function Add-Control($type, $x, $y, $w, $h, $text, $anchor) {
     $c = New-Object $type
     $c.Location = New-Object System.Drawing.Point($x, $y)
