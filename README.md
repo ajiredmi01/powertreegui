@@ -12,6 +12,7 @@ Dibangun dengan **Windows Forms (PowerShell)** — tanpa dependensi eksternal, b
 - **Pengecualian pola** untuk folder dan file (wildcard `*` dan `?`, pisah dengan koma)
 - **Preview langsung** dengan format `tree` standar (`+---`, `\---`)
 - **Ekspor**: simpan ke file (UTF-8 BOM, menimpa), salin ke clipboard, atau buka file
+- **Pengaturan tersimpan otomatis di registry** (`HKEY_CURRENT_USER\Software\PowerTreeGUI`) — path folder, kedalaman, opsi, pengecualian, dan lokasi output dipulihkan saat aplikasi dibuka lagi, lengkap dengan preview otomatis jika folder sumber masih valid
 - Proteksi **symlink/junction** (tidak melakukan rekursi ke reparse point)
 - Folder **output otomatis mengikuti folder sumber**; file output sendiri tidak ikut ter-listing
 - Enter di kolom path = perbarui preview
@@ -59,6 +60,14 @@ git push origin v1.0.0
 ```
 
 > `.exe` sengaja tidak di-commit (lihat `.gitignore`); selalu ambil binary terbaru dari halaman Releases atau artifact CI.
+
+### Pengaturan tersimpan
+
+Setiap kali aplikasi ditutup, seluruh isian form disimpan ke `HKEY_CURRENT_USER\Software\PowerTreeGUI` (hanya berlaku untuk user saat ini, tidak butuh admin). Untuk mengembalikan aplikasi ke kondisi awal:
+
+```powershell
+Remove-Item -Path 'HKCU:\Software\PowerTreeGUI'
+```
 
 ## Persyaratan
 
