@@ -111,7 +111,7 @@ $chkHidden.Checked = $true
 
 # Baris 3-4: pengecualian
 [void](Add-Control System.Windows.Forms.Label 15 89 120 23 'Kecualikan folder:' $TL)
-$txtExDir = Add-Control System.Windows.Forms.TextBox 140 85 620 25 'Lib' $TLR
+$txtExDir = Add-Control System.Windows.Forms.TextBox 140 85 620 25 'Lib,.git' $TLR
 [void](Add-Control System.Windows.Forms.Label 770 89 120 23 'pisah dengan koma' $TR)
 
 [void](Add-Control System.Windows.Forms.Label 15 124 120 23 'Kecualikan file:' $TL)
