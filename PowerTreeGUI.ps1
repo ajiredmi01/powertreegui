@@ -142,6 +142,40 @@ $btnSave = Add-Control System.Windows.Forms.Button 140 612 210 32 'Simpan ke fil
 $btnCopy = Add-Control System.Windows.Forms.Button 360 612 150 32 'Salin ke clipboard' $BL
 $btnOpen = Add-Control System.Windows.Forms.Button 520 612 120 32 'Buka file' $BL
 
+# Pengaturan terakhir disimpan di registry (HKCU) agar terpulihkan saat dibuka lagi
+$regPath = 'Software\PowerTreeGUI'
+
+function Save-Settings {
+    try {
+        $k = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey($regPath)
+        $k.SetValue('Path',         $txtPath.Text,           'String')
+        $k.SetValue('Depth',        [int]$numDepth.Value,    'DWord')
+        $k.SetValue('IncludeFiles', [int]$chkFiles.Checked,  'DWord')
+        $k.SetValue('ShowHidden',   [int]$chkHidden.Checked, 'DWord')
+        $k.SetValue('ExcludeDir',   $txtExDir.Text,          'String')
+        $k.SetValue('ExcludeFile',  $txtExFile.Text,         'String')
+        $k.SetValue('OutputPath',   $txtOut.Text,            'String')
+        $k.Close()
+    } catch { }
+}
+
+function Restore-Settings {
+    try {
+        $k = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey($regPath)
+        if (-not $k) { return }
+        $txtPath.Text = [string]$k.GetValue('Path', '')
+        $depth = [int]$k.GetValue('Depth', 5)
+        $numDepth.Value = [Math]::Max($numDepth.Minimum, [Math]::Min($numDepth.Maximum, $depth))
+        $chkFiles.Checked  = [bool]$k.GetValue('IncludeFiles', 1)
+        $chkHidden.Checked = [bool]$k.GetValue('ShowHidden', 1)
+        $txtExDir.Text  = [string]$k.GetValue('ExcludeDir',  'Lib,.git')
+        $txtExFile.Text = [string]$k.GetValue('ExcludeFile', '*.bak*')
+        $out = [string]$k.GetValue('OutputPath', '')
+        if ($out) { $txtOut.Text = $out }
+        $k.Close()
+    } catch { }
+}
+
 # ---------------------------------------------------------------- aksi
 
 function Show-Msg([string]$text, [string]$icon = 'Warning') {
@@ -270,5 +304,13 @@ $txtPath.Add_DragDrop({
 $txtPath.Add_KeyDown({
     if ($_.KeyCode -eq 'Return') { $_.SuppressKeyPress = $true; [void](Update-Preview) }
 })
+
+# Simpan pengaturan saat aplikasi ditutup
+$form.Add_FormClosing({ Save-Settings })
+
+Restore-Settings
+if ($txtPath.Text -and (Test-Path -LiteralPath $txtPath.Text -PathType Container)) {
+    [void](Update-Preview)
+}
 
 [void]$form.ShowDialog()
